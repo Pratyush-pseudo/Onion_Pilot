@@ -1,0 +1,12 @@
+﻿@model Onion_pilot.Application.DTOs.EmployeeDTO
+
+<h2>Create Employee</h2>
+
+<form method="post">
+    <input asp-for="Name" placeholder="Name"/>
+    <input asp-for="Email" placeholder="Email"/>
+    <input asp-for="Department" placeholder="Department" />
+    <input asp-for="Salary" placeholder="Salary" />
+
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,6 @@
+@Onion_pilot1_HostAddress = http://localhost:5214
+
+GET {{Onion_pilot1_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

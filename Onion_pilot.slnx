@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Onion_pilot.Application/Onion_pilot.Application.csproj" Id="08c81b15-00c2-4990-98d5-7f038d03b0fd" />
+  <Project Path="Onion_pilot.Domain/Onion_pilot.Domain.csproj" Id="412ecd69-645f-4e60-8b46-03db73807f9c" />
+  <Project Path="Onion_pilot.Infrastructure/Onion_pilot.Infrastructure.csproj" Id="26d77c95-6fe6-4651-a657-dea45aa52c3f" />
+  <Project Path="Onion_pilot1/Onion_pilot1.csproj" Id="dcecc444-a61b-4911-9bb7-6064444f7c25" />
+</Solution>

@@ -14,27 +14,19 @@ namespace Onion_pilot1.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        private readonly ITokenService _tokenService;
 
-        public AuthController(AppDbContext context, ITokenService tokenService)
+        private readonly IAuthService _authService;
+
+        public AuthController(IAuthService authService)
         {
-            _context = context;
-            _tokenService = tokenService;
+            _authService = authService;
         }
 
         [HttpPost("login")]
-        public IActionResult Login(LoginDto dto)
+        public async Task<IActionResult> Login(LoginDto dto)
         {
-            var user = _context.Users.FirstOrDefault(u =>
-                u.Username == dto.Username && u.Password == dto.Password
-            );
 
-            if (user == null) { 
-                return Unauthorized("Invalid Credentials");            
-            }
-
-            var token = _tokenService.CreateToken(user);
+            var token = await _authService.LoginAsync(dto.Username, dto.Password);
 
             return Ok(new { token });
         }
@@ -60,22 +52,7 @@ namespace Onion_pilot1.Controllers
 
             var email = result.Principal.FindFirst(ClaimTypes.Email)?.Value;
 
-            var user = _context.Users.FirstOrDefault(u => u.Username == email);
-
-            if(user == null)
-            {
-                user = new User
-                {
-                    Username = email!,
-                    Password = "",
-                    Role = "User"
-                };
-
-                _context.Users.Add(user);
-                await _context.SaveChangesAsync();
-            }
-
-            var token = _tokenService.CreateToken(user);
+            var token = await _authService.GoogleLoginAsync(email!);
 
             return Ok(new { token });
         }
